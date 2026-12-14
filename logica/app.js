@@ -107,10 +107,8 @@
     });
   }
   const sfx = {
-    good() { tone([660, 880], 0.12); }, bad() { tone([220], 0.25, 'triangle'); }, tap() { tone([520], 0.06); },
-    win() { tone([523, 659, 784, 1047], 0.14); }, step() { tone([330 + Math.random() * 40], 0.07, 'square', 0.05); },
-    bump() { tone([140, 90], 0.12, 'sawtooth', 0.12); }, gem() { tone([988, 1319, 1568], 0.07, 'triangle', 0.14); },
-    whir() { tone([200, 260, 320, 260, 200], 0.09, 'sawtooth', 0.04); }, drop() { tone([700, 500], 0.08, 'sine', 0.1); }
+    good() { tone([660, 880], 0.12); }, bad() { tone([220], 0.22, 'triangle'); },
+    tap() {}, win() {}, step() {}, bump() {}, gem() {}, whir() {}, drop() {}
   };
   const P = C.phrases;
   // Poka's phrases and the robot level names in Indonesian (the English ones are in the content above).
