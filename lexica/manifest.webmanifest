@@ -1,8 +1,8 @@
 {
-  "name": "Lexica",
-  "short_name": "Lexica",
-  "description": "A simple game for Indonesian-speaking children to learn English words, read aloud in both languages.",
-  "lang": "en",
+  "name": "Kosakata Inggris",
+  "short_name": "Kosakata",
+  "description": "Permainan mengenal kosakata bahasa Inggris dengan arti dan suara bahasa Indonesia.",
+  "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
