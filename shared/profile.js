@@ -12,7 +12,7 @@
 //   Cendekia.t(en, id)             the Indonesian text in Indonesian, the English text otherwise
 //   [data-id="…"]                  in HTML: the Indonesian text of an element whose markup holds the English text
 //
-// Everything stays in this browser. The first time the script runs it creates one child, "Child 1", and copies the
+// Everything stays in this browser. The first time the script runs it creates one child, "Anak 1", and copies the
 // progress the apps saved before profiles existed into it, so nothing is lost.
 (function () {
   'use strict';
@@ -31,7 +31,7 @@
   function save(k, v) { set(k, JSON.stringify(v)); }
 
   // ---- Language ----
-  // The interface is English by default. Lesson content (Aksara's words, Lexica's Indonesian) is not affected.
+  // Antarmuka aplikasi dikunci ke Bahasa Indonesia.
   var LANG = 'cendekia.lang.v1';
   var lang = 'id';
   set(LANG, 'id');
@@ -49,7 +49,6 @@
   }
   // Runs now, while the page's own scripts (which come after this one) have not drawn anything yet, so they can overwrite it.
   if (document.body) translatePage(); else document.addEventListener('DOMContentLoaded', translatePage);
-  function switchLang() { set(LANG, lang === 'id' ? 'en' : 'id'); location.reload(); }
 
   var data = load(PROFILES, null);
   if (!data || !Array.isArray(data.list)) data = { list: [], cur: null };
@@ -229,15 +228,6 @@
     a.addEventListener('click', accessPanel);
     target.appendChild(a);
     // Bahasa aplikasi dikunci ke Bahasa Indonesia.
-  }
-
-  // The button shows the language the page is in; tapping it switches to the other one.
-  function langButton() {
-    var b = el('button', 'cd-access', '🌐 ' + (lang === 'id' ? 'ID' : 'EN')); b.type = 'button';
-    b.style.marginLeft = '8px'; b.style.padding = '0 12px';
-    b.setAttribute('aria-label', lang === 'id' ? 'Bahasa: Indonesia. Ketuk untuk ganti ke bahasa Inggris.' : 'Language: English. Tap to switch to Indonesian.');
-    b.addEventListener('click', switchLang);
-    return b;
   }
 
   var ACCESS_OPTIONS = [
