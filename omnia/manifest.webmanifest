@@ -1,8 +1,8 @@
 {
-  "name": "Omnia",
-  "short_name": "Omnia",
-  "description": "General knowledge for children, with interactive maps: the cities of Indonesia and the capitals of every country in the world.",
-  "lang": "en",
+  "name": "Jelajah Ilmu",
+  "short_name": "Jelajah Ilmu",
+  "description": "Permainan pengetahuan tentang Indonesia, dunia, alam, sains, dan luar angkasa.",
+  "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
