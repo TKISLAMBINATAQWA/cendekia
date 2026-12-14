@@ -1,0 +1,41 @@
+/* TK ISLAM BINA TAQWA shared shell — isolated from each learning app's CSS */
+.tk-school-topline,.tk-school-header,.tk-school-footer{font-family:'Nunito','Plus Jakarta Sans',system-ui,sans-serif}
+.tk-school-topline{min-height:30px;padding:6px clamp(14px,5vw,64px);display:flex;align-items:center;justify-content:center;background:#fff0c9;color:#806332;font-size:11px;font-weight:800;text-align:center}
+.tk-school-header{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:10px clamp(14px,5vw,64px);background:rgba(255,255,255,.97);border-bottom:1px solid #e8f0e9;box-shadow:0 5px 22px rgba(35,75,50,.08)}
+.tk-school-brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:#164b32}
+.tk-school-brand img{display:block;width:48px;height:48px;object-fit:contain;flex:none}
+.tk-school-brand-copy{display:flex;flex-direction:column;line-height:1.05}
+.tk-school-brand-copy span{font-size:11px;font-weight:900;letter-spacing:1.1px;color:#397b52}
+.tk-school-brand-copy strong{font-family:'Baloo 2','Nunito',sans-serif;font-size:19px;font-weight:900;letter-spacing:.2px;color:#164b32}
+.tk-school-brand-copy small{margin-top:5px;font-size:9px;font-weight:800;letter-spacing:.35px;color:#819387}
+.tk-school-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.tk-school-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:900;color:#397052;background:#eff7f0;border:1px solid #e0eee2;transition:background .2s,transform .2s}
+.tk-school-nav a:hover{background:#e1f1e4;transform:translateY(-1px)}
+.tk-school-nav a.tk-school-primary{background:#164b32;color:#fff;border-color:#164b32;box-shadow:0 5px 12px rgba(22,75,50,.16)}
+.tk-school-footer{margin-top:36px;padding:26px clamp(14px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#164b32;color:#fff}
+.tk-school-footer-brand{display:flex;align-items:center;gap:11px}
+.tk-school-footer-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.tk-school-footer-brand strong,.tk-school-footer-brand small{display:block}
+.tk-school-footer-brand strong{font-family:'Baloo 2','Nunito',sans-serif;font-size:14px;font-weight:900}
+.tk-school-footer-brand small{margin-top:3px;color:#d4e9d9;font-size:10px;font-weight:700}
+.tk-school-footer-note{margin:0;color:#d4e9d9;font-size:10px;line-height:1.7;text-align:right}
+.tk-shell-home main h1{background:none!important;-webkit-text-fill-color:#164b32!important;color:#164b32!important}
+@media(max-width:640px){
+ .tk-school-topline{font-size:10px;min-height:28px}
+ .tk-school-header{min-height:68px;padding:8px 13px;gap:8px}
+ .tk-school-brand{gap:8px}
+ .tk-school-brand img{width:40px;height:40px}
+ .tk-school-brand-copy span{font-size:9px}
+ .tk-school-brand-copy strong{font-size:16px}
+ .tk-school-brand-copy small{font-size:8px;letter-spacing:0}
+ .tk-school-nav{gap:6px}
+ .tk-school-nav a{min-height:36px;padding:8px 10px;font-size:10px}
+ .tk-school-footer{justify-content:center;text-align:center;padding:22px 14px;gap:10px}
+ .tk-school-footer-brand{justify-content:center;width:100%}
+ .tk-school-footer-note{text-align:center;width:100%}
+}
+@media(max-width:370px){
+ .tk-school-header{align-items:flex-start;flex-direction:column}
+ .tk-school-nav{width:100%;justify-content:stretch}
+ .tk-school-nav a{flex:1}
+}
