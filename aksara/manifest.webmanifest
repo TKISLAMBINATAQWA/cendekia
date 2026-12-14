@@ -1,8 +1,8 @@
 {
   "name": "Aksara",
   "short_name": "Aksara",
-  "description": "A simple game for children learning to read in Indonesian, all read aloud.",
-  "lang": "en",
+  "description": "Permainan belajar membaca bahasa Indonesia dari huruf hingga cerita.",
+  "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

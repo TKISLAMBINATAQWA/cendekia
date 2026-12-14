@@ -1,7 +1,8 @@
 {
   "name": "Iqra",
   "short_name": "Iqra",
-  "description": "A simple game for children to learn the 28 hijaiyah letters and a first prayer, with sound.",
+  "lang": "id",
+  "description": "Permainan untuk mengenal 28 huruf hijaiyah, harakat, dan doa.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -627,7 +627,7 @@
       o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + dur);
     });
   }
-  const sfx = { tap() { tone([520], 0.05); }, good() { tone([660, 880], 0.11); }, bad() { tone([220], 0.22, 'triangle'); }, win() { tone([523, 659, 784, 1047], 0.13); } };
+  const sfx = { tap() {}, good() { tone([660, 880], 0.12); }, bad() { tone([220], 0.22, 'triangle'); }, win() {} };
 
   // ---- Screens ----
   let curWorld = null, curLevel = 0, stopSpinLoop = null; // stopSpinLoop: ends the Shape studio's spin, set below

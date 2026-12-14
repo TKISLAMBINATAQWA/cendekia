@@ -233,7 +233,7 @@
 <main>
   <!-- Home -->
   <section id="home">
-    <div class="homeTop"><a class="btn ghost back" href="../" data-id="← Cendekia">← Cendekia</a><div class="who" id="who"></div></div>
+    <div class="homeTop"><a class="btn ghost back" href="../" data-id="← Semua Permainan">← Semua Permainan</a><div class="who" id="who"></div></div>
     <div class="hero" data-mascot="aksara">
       <svg class="mascot" data-mood="happy" viewBox="0 0 100 100" aria-hidden="true"><use href="#owl"/><path class="m smile" d="M42 66 Q50 74 58 66"/></svg>
       <div>
@@ -267,7 +267,7 @@
         <span class="badge" aria-hidden="true">🦎</span><b data-id="Stikerku">My stickers</b><small data-id="Kumpulkan bintang">Collect stars</small></button>
     </div>
     <p class="note" id="voiceNote" hidden data-id="Perangkat ini belum punya suara bahasa Indonesia. Rekaman tetap diputar jika ada.">This device has no Indonesian voice yet. Recordings still play where there are some.</p>
-    <p class="note"><a href="../" data-id="← Aplikasi lain di Cendekia">← More apps in Cendekia</a> · <a href="../parents/" data-id="👪 Untuk orang tua">👪 For parents</a></p>
+    <p class="note"><a href="../" data-id="← Semua Permainan">← Semua Permainan</a></p>
   </section>
 
   <!-- Adventure map -->
@@ -654,8 +654,7 @@
       o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur);
     });
   }
-  const sfx = { good() { /* a right answer is shown, not sounded: the chime did not sound natural */ }, bad() { tone([220], 0.25, 'triangle'); },
-                tap() { tone([520], 0.06); }, win() { /* so is a finished round */ } };
+  const sfx = { good() { tone([660, 880], 0.12); }, bad() { tone([220], 0.22, 'triangle'); }, tap() {}, win() {} };
 
   function pickVoice() {
     if (!('speechSynthesis' in window)) return;
@@ -1380,6 +1379,6 @@
 </script>
 <script data-goatcounter="https://megawan.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-<script defer src="../shared/tk-school-shell.js?v=20261214-01" data-home="../"></script>
+<script defer src="../shared/tk-school-shell.js?v=20261214-02" data-home="../"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
-  "name": "Numeria",
-  "short_name": "Numeria",
-  "description": "Everyday math for children, from counting apples to sale prices and train timetables: counting, adding, money, time, sharing and fractions, measuring, percent and trip planning.",
-  "lang": "en",
+  "name": "Matematika",
+  "short_name": "Matematika",
+  "description": "Permainan matematika: berhitung, penjumlahan, waktu, ukuran, dan pecahan.",
+  "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

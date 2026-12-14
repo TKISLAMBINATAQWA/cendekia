@@ -12,7 +12,7 @@
 //   Cendekia.t(en, id)             the Indonesian text in Indonesian, the English text otherwise
 //   [data-id="…"]                  in HTML: the Indonesian text of an element whose markup holds the English text
 //
-// Everything stays in this browser. The first time the script runs it creates one child, "Child 1", and copies the
+// Everything stays in this browser. The first time the script runs it creates one child, "Anak 1", and copies the
 // progress the apps saved before profiles existed into it, so nothing is lost.
 (function () {
   'use strict';
@@ -31,9 +31,10 @@
   function save(k, v) { set(k, JSON.stringify(v)); }
 
   // ---- Language ----
-  // The interface is English by default. Lesson content (Aksara's words, Lexica's Indonesian) is not affected.
+  // Antarmuka aplikasi dikunci ke Bahasa Indonesia.
   var LANG = 'cendekia.lang.v1';
-  var lang = get(LANG) === 'id' ? 'id' : 'en';
+  var lang = 'id';
+  set(LANG, 'id');
   function t(en, id) { return lang === 'id' && id !== undefined ? id : en; }
   document.documentElement.lang = lang;
   function translatePage() {
@@ -48,26 +49,25 @@
   }
   // Runs now, while the page's own scripts (which come after this one) have not drawn anything yet, so they can overwrite it.
   if (document.body) translatePage(); else document.addEventListener('DOMContentLoaded', translatePage);
-  function switchLang() { set(LANG, lang === 'id' ? 'en' : 'id'); location.reload(); }
 
   var data = load(PROFILES, null);
   if (!data || !Array.isArray(data.list)) data = { list: [], cur: null };
   function newId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
   function add(name, avatar) {
-    var p = { id: newId(), name: String(name || '').trim().slice(0, 16) || 'Child ' + (data.list.length + 1), avatar: avatar || AVATARS[data.list.length % AVATARS.length], limit: 0 };
+    var p = { id: newId(), name: String(name || '').trim().slice(0, 16) || 'Anak ' + (data.list.length + 1), avatar: avatar || AVATARS[data.list.length % AVATARS.length], limit: 0 };
     data.list.push(p);
     save(PROFILES, data);
     return p;
   }
   if (!data.list.length) {
-    var first = add('Child 1', AVATARS[0]);
+    var first = add('Anak 1', AVATARS[0]);
     data.cur = first.id; save(PROFILES, data);
     // Progress saved before profiles existed becomes this child's.
     APP_KEYS.forEach(function (base) { var old = get(base); if (old !== null) set(base + '.' + first.id, old); });
   }
-  // Children who still have the old Indonesian default name ("Anak 2") get the English one ("Child 2").
-  if (data.list.some(function (p) { return /^Anak \d+$/.test(p.name); })) {
-    data.list.forEach(function (p) { p.name = p.name.replace(/^Anak (\d+)$/, 'Child $1'); });
+  // Ubah nama profil bawaan lama ke Bahasa Indonesia tanpa mengubah kemajuan anak.
+  if (data.list.some(function (p) { return /^Child \d+$/.test(p.name); })) {
+    data.list.forEach(function (p) { p.name = p.name.replace(/^Child (\d+)$/, 'Anak $1'); });
     save(PROFILES, data);
   }
   if (!data.list.some(function (p) { return p.id === data.cur; })) { data.cur = data.list[0].id; save(PROFILES, data); }
@@ -227,16 +227,7 @@
     a.style.marginLeft = '8px';
     a.addEventListener('click', accessPanel);
     target.appendChild(a);
-    target.appendChild(langButton());
-  }
-
-  // The button shows the language the page is in; tapping it switches to the other one.
-  function langButton() {
-    var b = el('button', 'cd-access', '🌐 ' + (lang === 'id' ? 'ID' : 'EN')); b.type = 'button';
-    b.style.marginLeft = '8px'; b.style.padding = '0 12px';
-    b.setAttribute('aria-label', lang === 'id' ? 'Bahasa: Indonesia. Ketuk untuk ganti ke bahasa Inggris.' : 'Language: English. Tap to switch to Indonesian.');
-    b.addEventListener('click', switchLang);
-    return b;
+    // Bahasa aplikasi dikunci ke Bahasa Indonesia.
   }
 
   var ACCESS_OPTIONS = [
