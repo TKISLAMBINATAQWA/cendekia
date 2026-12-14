@@ -299,7 +299,7 @@
     profiles: function () { return data.list.slice(); },
     key: function (base) { return base + '.' + data.cur; },
     calm: calm, access: accessPanel,
-    lang: lang, t: t, langButton: langButton,
+    lang: lang, t: t, langButton: function () {},
     chip: chip, gate: gate, round: round, weak: weak,
     select: function (id) { if (find(id)) { data.cur = id; save(PROFILES, data); } },
     add: function (name, avatar) { var p = add(name, avatar); save(PROFILES, data); return p; },
