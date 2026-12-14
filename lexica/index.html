@@ -974,8 +974,7 @@
       o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur);
     });
   }
-  const sfx = { good() { /* a right answer is shown, not sounded: the chime did not sound natural */ }, bad() { tone([220], 0.25, 'triangle'); },
-                tap() { tone([520], 0.06); }, win() { /* so is a finished round */ } };
+  const sfx = { good() { tone([660, 880], 0.12); }, bad() { tone([220], 0.22, 'triangle'); }, tap() {}, win() {} };
 
   function pickVoices() {
     if (!('speechSynthesis' in window)) return;
