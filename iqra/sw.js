@@ -1,5 +1,5 @@
 // Offline support for Iqra. Bump CACHE when the precached files change.
-const CACHE = 'iqra-v3';
+const CACHE = 'iqra-v4';
 const FONTS = 'iqra-fonts-v1';
 
 const BASES = ['alif', 'ba', 'ta', 'tsa', 'jim', 'ha', 'kho', 'dal', 'dzal', 'ra', 'zai', 'sin', 'syin', 'shad',
