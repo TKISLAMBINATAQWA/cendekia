@@ -537,7 +537,8 @@
     circuit: tx('Logic gates: AND, OR and NOT decide whether power gets through, the way computers combine simple yes-or-no decisions. Tracing a circuit from the switches to the lamp, and working back from the lamp to the switches. Later, choosing the gates that make a circuit match a table.', 'Gerbang logika: DAN, ATAU, dan BUKAN menentukan apakah listrik lewat, seperti cara komputer menggabungkan keputusan ya atau tidak yang sederhana. Menelusuri rangkaian dari saklar ke lampu, dan menghitung mundur dari lampu ke saklar. Nanti: memilih gerbang yang membuat rangkaian cocok dengan tabel.')
   };
   let viewed = null, gateAns = 0;
-  $('toParents').addEventListener('click', () => {
+  const parentButton = $('toParents');
+  if (parentButton) parentButton.addEventListener('click', () => {
     const a = rnd(4, 9), b = rnd(4, 9);
     gateAns = a * b;
     $('gateQ').textContent = a + ' × ' + b + ' = ?';
