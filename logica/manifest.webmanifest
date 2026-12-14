@@ -1,8 +1,8 @@
 {
-  "name": "Logica",
-  "short_name": "Logica",
-  "description": "Logical and computational thinking games for children: program a robot, find patterns, crack the magic machine, read balances, fix buggy code and sort with AND, OR and NOT.",
-  "lang": "en",
+  "name": "Logika",
+  "short_name": "Logika",
+  "description": "Permainan untuk melatih logika, pola, urutan, dan pemecahan masalah.",
+  "lang": "id",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
